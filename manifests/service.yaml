@@ -1,0 +1,13 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: vmservice
+spec:
+  ports:
+    - name: http-tcp
+      protocol: TCP
+      port: 8080
+      targetPort: 80
+  type: ClusterIP
+  selector:
+    vm.kubevirt.io/name: win2k22  

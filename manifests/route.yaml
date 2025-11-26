@@ -1,0 +1,14 @@
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: vmroute
+spec:
+  to:
+    kind: Service
+    name: vmservice
+    weight: 100
+  port:
+    targetPort: http-tcp
+  tls:
+    termination: edge
+  wildcardPolicy: None
